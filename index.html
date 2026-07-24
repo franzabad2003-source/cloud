@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,500&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #211d1b;
+    --ink-soft: #776e64;
+    --paper: #f3ece0;
+    --paper-line: #ddd2bd;
+    --thread: #a9743c;
+    --wine: #6b3641;
+    --wine-deep: #4a222c;
+    --err: #9a3324;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--ink);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 28px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo', sans-serif;
+    color: var(--ink);
+    padding: 32px 16px 56px;
+  }
+
+  /* the hanging thread above the tag */
+  .thread {
+    width: 2px;
+    height: 56px;
+    background-image: repeating-linear-gradient(to bottom, var(--thread) 0 6px, transparent 6px 13px);
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background: var(--paper);
+    border: 2px dashed var(--thread);
+    border-radius: 10px;
+    padding: 40px 34px 32px;
+    transform: rotate(-0.6deg);
+    box-shadow: 0 24px 48px -20px rgba(0,0,0,0.55);
+  }
+
+  /* the punched hole where the thread passes through */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px dashed var(--thread);
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .mark-glyph {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+  }
+
+  .mark-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  .sub {
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 0 0 30px;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1.5px solid var(--paper-line);
+    padding-bottom: 6px;
+    gap: 8px;
+    transition: border-color 0.15s ease;
+  }
+
+  .input-row:focus-within {
+    border-bottom-color: var(--thread);
+  }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'Archivo', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    padding: 4px 2px;
+    outline: none;
+    min-width: 0;
+  }
+
+  input::placeholder {
+    color: #b7ac9b;
+  }
+
+  .toggle-visibility {
+    border: none;
+    background: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--thread);
+    cursor: pointer;
+    padding: 4px 0;
+    white-space: nowrap;
+  }
+
+  .toggle-visibility:hover {
+    text-decoration: underline;
+  }
+
+  .error {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: var(--err);
+  }
+
+  .error.visible {
+    display: block;
+  }
+
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 26px;
+    font-size: 13px;
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .remember input[type="checkbox"] {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--paper-line);
+    border-radius: 3px;
+    background: var(--paper);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .remember input[type="checkbox"]:checked {
+    background: var(--wine);
+    border-color: var(--wine);
+  }
+
+  .remember input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--paper);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .link {
+    color: var(--wine);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  .submit {
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    background: var(--wine);
+    color: var(--paper);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .submit:hover {
+    background: var(--wine-deep);
+  }
+
+  .submit:active {
+    transform: translateY(1px);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--ink-soft);
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 26px 0 18px;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--paper-line);
+  }
+
+  .divider::before { margin-right: 12px; }
+  .divider::after { margin-left: 12px; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  input:focus-visible,
+  .toggle-visibility:focus-visible,
+  .submit:focus-visible,
+  .link:focus-visible {
+    outline: 2px solid var(--thread);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 420px) {
+    .card { padding: 32px 24px 26px; }
+    h1 { font-size: 26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="thread" aria-hidden="true"></div>
+<main class="card" role="main">
+<div class="mark">
+<div class="mark-glyph"><span>a</span></div>
+<div class="mark-text">Atelier</div>
+</div>
+
+<h1>Welcome back</h1>
+<p class="sub">Sign in to continue where you left off.</p>
+
+<form id="loginForm" novalidate>
+<div class="field">
+<label for="email">Email</label>
+<div class="input-row">
+<input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+</div>
+<p class="error" id="emailError">Enter a valid email address.</p>
+</div>
+
+<div class="field">
+<label for="password">Password</label>
+<div class="input-row">
+<input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+<button type="button" class="toggle-visibility" id="toggleBtn" aria-label="Show password">Show</button>
+</div>
+<p class="error" id="passwordError">Password is required.</p>
+</div>
+
+<div class="row-between">
+<label class="remember">
+<input type="checkbox" name="remember">
+          Remember me
+</label>
+<a href="#" class="link">Forgot password?</a>
+</div>
+
+<button type="submit" class="submit">Sign in</button>
+</form>
+
+<div class="divider">or</div>
+<p class="footer-note">New here? <a href="#" class="link">Create an account</a></p>
+</main>
+
+<script>
+const form = document.getElementById('loginForm');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const emailError = document.getElementById('emailError');
+const passwordError = document.getElementById('passwordError');
+const toggleBtn = document.getElementById('toggleBtn');
+
+toggleBtn.addEventListener('click', () => {
+const isPassword = password.type === 'password';
+password.type = isPassword ? 'text' : 'password';
+toggleBtn.textContent = isPassword ? 'Hide' : 'Show';
+toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+
+function validEmail(value) {
+return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+form.addEventListener('submit', (e) => {
+e.preventDefault();
+let valid = true;
+
+if (!validEmail(email.value)) {
+emailError.classList.add('visible');
+valid = false;
+      } else {
+emailError.classList.remove('visible');
+      }
+
+if (password.value.length === 0) {
+passwordError.classList.add('visible');
+valid = false;
+      } else {
+passwordError.classList.remove('visible');
+      }
+
+if (valid) {
+// Replace this with your actual authentication request.
+alert('Signed in (demo only — connect this to your backend).');
+      }
+    });
+</script>
+
+</body>
+</html>
