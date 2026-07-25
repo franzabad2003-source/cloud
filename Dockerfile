@@ -13,7 +13,7 @@ RUN npm install
 # 5. Copy the rest of the app's source code
 COPY server.js .
 COPY  index.html .
-COPY styles.css .
+
 
 # 6. Expose the port your app listens on
 EXPOSE 3000
@@ -21,4 +21,3 @@ EXPOSE 3000
 # 7. Command to run the app
 CMD ["node", "server.js"]
 
-#/home/linuxbrew/.linuxbrew/etc/nginx/nginx.conf
